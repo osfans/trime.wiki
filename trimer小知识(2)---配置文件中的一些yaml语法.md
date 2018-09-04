@@ -105,13 +105,11 @@ name:
 
 总结如下：
 
-#### 列表数据的引用:
-通过@下标，引用 。
-
 #### 映射数据的引用:
 "/"一层一层的引用
 
-关于@的更多语法，见 [定制指南]( https://github.com/rime/home/wiki/CustomizationGuide#%E5%AE%9A%E8%A3%BD%E6%8C%87%E5%8D%97)
+#### 列表数据的引用:
+通过`@<下標>`引用 。
 
 ```yaml
 patch:
