@@ -8,4 +8,4 @@
 | ibus-rime | Linux | [rime/ibus-rime](https://github.com/rime/ibus-rime) | [link](https://github.com/rime/home/wiki/RimeWithIBus) |
 | fcitx-rime | Linux | [fcitx/fcitx-rime](https://github.com/fcitx/fcitx-rime) | [link](https://github.com/fcitx/fcitx-rime/blob/master/README.md) |
 | Trime (同文) | Android | [osfans/trime](https://github.com/osfans/trime) | [link](https://github.com/osfans/trime/releases) |
-| iRime | iOS | [jimmy54/iRime](https://github.com/jimmy54/iRime) | App Store |
+| iRime | iOS | [jimmy54/iRime](https://github.com/jimmy54/iRime) | [App Store] (https://itunes.apple.com/cn/app/id1142623977?mt=8)|
