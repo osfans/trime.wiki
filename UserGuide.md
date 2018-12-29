@@ -1,10 +1,10 @@
 # 简易索引  
 - 下载及安装
-  - 稳定版：[酷安][]，[Google Play][]，[Releases][]  
-  - 测试版：目前主要发布在 [Rime同文堂][]（480159874）  
+  - 稳定版：[F-Droid][]，[酷安][]，[Google Play][]，[Releases][]  
+  - [测试版][]
 - 添加输入方案
   - [简易图解][]（待更新）  
-  - [常用输入方案][]（或至 Rime同文堂下载“Brise懒人包”）  
+  - [常用输入方案][]（或至 [Rime 同文堂][]（480159874）下载“Brise 懒人包”）  
   - [更多开源输入方案][]  
 - 学习如何DIY
   - 配置输入法（键盘及各种界面功能），可参考[`trime.yaml`详解][]。  
@@ -29,12 +29,13 @@
 |:page_facing_up:`symbols.yaml`|<u>扩充的特殊符号</u>：提供了比`default.yaml`更为丰富的特殊符号，[symbols.yaml用法说明][]。|
 |:page_facing_up:`trime.yaml`<br>:page_facing_up:`trime.custom.yaml`<br>:page_facing_up:`xxx.trime.yaml`<br>:page_facing_up:`xxx.trime.custom.yaml`|<u>同文主题及其补丁文件</u>：定义键盘**配色、布局、样式等**。可参考[`trime.yaml`详解][]|
 |:page_facing_up:`user.yaml`|<u>用户状态信息</u>：用来保存当前所使用的方案ID，以及各种开关的状态。|
-|　　　　　　　　　　　　　　　　　|  |
 
 [Google Play]:https://play.google.com/store/apps/details?id=com.osfans.trime
 [Releases]:https://github.com/osfans/trime/releases  
 [酷安]:https://www.coolapk.com/apk/com.osfans.trime
-[Rime同文堂]:http://shang.qq.com/wpa/qunwpa?idkey=e31ecec8f92699597d9154f890841b3e477f5185902f10400e7c9e670a11202f
+[F-Droid]:https://f-droid.org/packages/com.osfans.trime/
+[测试版]:https://github.com/osfans/trime/tree/gh-pages
+[Rime 同文堂]:http://shang.qq.com/wpa/qunwpa?idkey=e31ecec8f92699597d9154f890841b3e477f5185902f10400e7c9e670a11202f
 [简易图解]:https://user-images.githubusercontent.com/16501929/39121157-583bfda6-4723-11e8-9cf0-b08718ca127e.jpg
 [常用输入方案]:https://github.com/rime/plum/blob/master/README.md#packages
 [更多开源输入方案]:https://github.com/osfans/rime-tool
