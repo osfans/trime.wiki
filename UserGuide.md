@@ -52,5 +52,5 @@
 [`schema.yaml`详解]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#schemayaml-詳解
 [码表与词典]:https://github.com/rime/home/wiki/RimeWithSchemata#碼表與詞典
 [`dict.yaml`详解]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#dictyaml-詳解
-[symbols.yaml用法说明]:https://github.com/rime/rime-prelude/blob/master/symbols.yaml#L4-L7
+[symbols.yaml用法说明]:https://github.com/rime/rime-prelude/blob/master/symbols.yaml#L4-L10
 [`trime.yaml`详解]:https://github.com/osfans/trime/wiki/trime.yaml詳解
