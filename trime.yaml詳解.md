@@ -673,8 +673,9 @@ patch:
   - `height`: 高度  
   - #`gap`: 间隔  
   - `preview`: 按键气泡提示  
-  - `hint`: 按键助记（用于显示双拼的韵母等）  
+  - `hint`: 按键助记（用于显示双拼的韵母等，通常显示在按键字符下方）  
   - `label`: 按键标签   
+  - [3.2.6]`label_symbol`:  按键的符号标签（通常显示在按键字符上方，当缺少此参数时，显示long_click指定的预设按键的的label）  
   - `states`: 状态标签（用于切换开关的状态）  
   - `repeatable`: 长按重复  
   - `functional`: 功能键  
@@ -822,7 +823,13 @@ patch:
   - `text: "{Control+Left}"`：逐词移动。（单个组合键也可以直接用`send: Control+Left`，`text`可以看作是组合键的组合）  
   - ...
 
-  可以自由发挥想象力，看看你造出来的组合键同文能不能支持。  
+  可以自由发挥想象力，看看你造出来的组合键同文能不能支持。    
+
+  [3.2.6]例6: [3.2.6]简写   
+特别的，keyboard中允许一定程度的简写，从而减少presetkey的数量。
+```
+ - {click: f, swipe_up: {commit: "%"}}
+```
 
 ## 六、`preset_keyboards`  
 
@@ -838,6 +845,7 @@ patch:
   - `author`:   作者信息  
   - `ascii_mode`:   键盘的默认状态（`0`：中文；`1`：英文）  
   - `ascii_keyboard`: 非标准键盘（比如注音、仓颉、双键等），在切换到英文模式时，自动跳转到这里设定的英文键盘（试验功能，有待完善）
+  - `reset_ascii_mode`: 切换键盘、重新弹出键盘时，是否重置到当前keyboard指定的ascii_mode描述的状态（默认false）。与`style/reset_ascii_mode`(指定弹出键盘时是否重置ASCII状态）配合使用。
   - `label_transform`: 中文模式下按键字母标签自动大写（`uppercase`：自动大写，仅对单个字母生效，长标签请直接更改label；`none`：无，可省略不写）  
   - `lock`: 在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（`true`：锁住；`false`：不锁，可省略不写）
   - `columns`: 键盘最大列数，超过则自动换行，默认30列。
@@ -1062,9 +1070,10 @@ style:
 
   - `_hide_candidate` 隐藏候选栏
   - `_hide_comment` 隐藏候选项注释
-  - `_hide_key_hint` 隐藏按键助记符号
+  - `_hide_key_hint` 隐藏按键下方的助记符号
+  - [3.2.6]`_hide_key_symbol` 隐藏按键上方的符号
 
-※ 这几个开关分别对应`preset_keys`里的功能键：`Candidate_switch`、`Comment_switch`、`Hint_switch`。  
+※ 这几个开关分别对应预设主题中`preset_keys`里的功能键：`Candidate_switch`、`Comment_switch`、`Hint_switch`。  
 
 示例： 盲打方案自动关闭候选栏  
 
