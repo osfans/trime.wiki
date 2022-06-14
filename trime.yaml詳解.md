@@ -647,11 +647,7 @@ patch:
 
 ## 四、`android_keys`  
 
-这一部分列出了所有已知的按键以及各种可用的条件、功能。目前的主要作用是供我们**查阅**，在后面定义`preset_keys`和`preset_keyboards`时会用到这些。  
-
-- `name`: 罗列了各种按键    
-
-- `symbols`: 罗列了各种符号  
+这一部分列出了所有已知的按键以及各种可用的条件、功能。
 
 - `when`: 按键功能的各种触发条件  
 
@@ -698,7 +694,7 @@ patch:
   ※`when` `name`的用法可参考[表1 按键功能组合示例](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3#%E8%A1%A81-%E6%8C%89%E9%94%AE%E5%8A%9F%E8%83%BD%E7%BB%84%E5%90%88%E7%A4%BA%E4%BE%8B)。  
   ※其它参数的用法可参考默认的`trime.yaml`。  
 
-`android_keys`极少需要改动，用户自定义的主题可直接导入默认主题的对应节点：  
+`android_keys`目前的主要作用是供定义`preset_keys`和`preset_keyboards`时**查阅**，目前已经基本不生效。用户自定义的主题可直接导入默认主题的对应节点：  
 
 ```yaml
 #xxx.trime.yaml
@@ -707,7 +703,6 @@ android_keys:
   
 ```
 
-以后默认主题若变更了`android_keys`，自制的主题会自动跟进。这样可以节省维护主题的时间。  
 
 ## 五、`preset_keys`  
 
