@@ -683,13 +683,14 @@ patch:
 
 - `action`: 执行的动作  
 
-  - `command`: 执行命令（输出时间等）  
+  - `command`: 执行命令。目前内建支持的值包含：`liquid_keyboard paste_by_char broadcast clipboard date commit run share_text`,其他值会作为Intent处理  
   - `option`: 命令参数  
   - `select`: 选择（键盘布局）  
   - `toggle`: 切换状态  
   - `send`: 发送按键  
   - `text`: 组合键 （用于输出各种组合键） 
   - `commit`: 直接上屏 （用于输出各种网址邮箱等） 
+
 
   ※`when` `name`的用法可参考[表1 按键功能组合示例](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3#%E8%A1%A81-%E6%8C%89%E9%94%AE%E5%8A%9F%E8%83%BD%E7%BB%84%E5%90%88%E7%A4%BA%E4%BE%8B)。  
   ※其它参数的用法可参考默认的`trime.yaml`。  
