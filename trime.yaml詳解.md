@@ -679,7 +679,7 @@ patch:
   - `states`: 状态标签（用于切换开关的状态）  
   - `repeatable`: 长按重复  
   - `functional`: 功能键  
-  - `shift_lock`: Shift键锁定方式（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）  
+  - `shift_lock`: Shift、Ctrl、Alt、Meta等修饰键的锁定方式（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）  
 
 - `action`: 执行的动作  
 
