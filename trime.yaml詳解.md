@@ -904,42 +904,24 @@ luna_pinyin:
 
 #### 按键功能组合示例
 
-1. `{click:g}`
-   单击时输出`g`，没有其它功能。
-2. `{width:5}`
-   这是一个宽度为 5 的空白间隙。
-3. `{click:space,width:28}`
-   单击输出空格，按键加宽（到`28`）。
-4. `{click:h,long_click:"'"}`
-   单击输出`h`，长按输出`‘`撇号。
-5. `{click:e,label:'水',long_click:'+'}`
-   单击输出`e`，在中文状态时按键标签是`水`，英文时标签恢复成`e`，长按输出`+`。用于仓颉键盘。
-6. `{click:v,long_click:~,swipe_left:Date,swipe_right:Time}`
-   单击输出`v`，长按输出`~`，左滑输出日期，右滑输出时间。
-7. `{click:Shift_L,composing:"'",width:15}`
-   平时单击切换大小写，在打字过程中变为分词键`'`。按键加宽到`15`。
-8. `{click:'.',long_click:'>',has_menu:'次选',send_bindings:false}`
-   单击输出`.`，长按输出`>`，打字出现候选时按键标签变为「次选」。  
-   ⚠`send_bindings`用来控制`composing`、`has_menu`、`paging`时是否发送按键给后台（`true`：发送；`false`：不发送，仅改变按键标签，按键的实际功能仍是`click`）。
-   `send_bindings`默认为`true`，可以省略不写。
-9. `{click:'.',long_click:'>',has_menu:Page_Down}`
-   平时单击输出句点`.`，长按输出`>`，打字出现候选项时，变为`向下翻页键`。
-10. `{click:',',long_click:'<',paging:Page_Up}`
-    平时输出`,`，长按输出`<`，翻页时变为`向上翻页键`。
-11. `{click:"ㅎ",ascii:g}`
-    单击时输出符号“ㅎ”，在英文状态下输出`g`
-12. `{click:"h",hint:"ang"}`
-    单击输出`h`，在按键下方显示韵母`ang`，用于双拼等助记键盘
-13. `{click:"(){Left}"}`
-    单击时输出一对括号`（）`，且光标自动移到括号中间。  
-    ※与`preset_keys`里面的`text:"(){Left}"`等效，但`text`不能直接用在键盘布局中，要改成`click`、`long_click`等
-14. `{click:"q",height:60}`
-    单击时输出`q`，当该键位于行首时，整排按键加高到 60
-15. `{click:""}`
-    这是一个空按键，按下去不会触发任何动作。空键的其它写法：`click:"VoidSymbol"`，`composing:"VoidSymbol"`
-16. `{click:Return,combo:g}`
-    单击时是回车键，与其它按键并击时输出`g`。※`combo`通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。  
-    ⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo`
+| No. | 按键 | 功能 |
+| :-: | :-: | --- |
+| 1 | `{click: g}` | 单击时输出`g`，没有其它功能。 |
+| 2 | `{width: 5}` | 这是一个宽度为 5 的空白间隙。 |
+| 3 | `{click: space, width: 28}` | 单击输出空格，按键加宽（到`28`）。 |
+| 4 | `{click: h, long_click: "'"}` | 单击输出`h`，长按输出`‘`撇号。 |
+| 5 | `{click: e, label: '水', long_click: '+'}` | 单击输出`e`，在中文状态时按键标签是`水`，英文时标签恢复成`e`，长按输出`+`。用于仓颉键盘。 |
+| 6 | `{click: v, long_click: ~, swipe_left: Date, swipe_right: Time}` | 单击输出`v`，长按输出`~`，左滑输出日期，右滑输出时间 。 |
+| 7 | `{click: Shift_L, composing: "'", width: 15}` | 平时单击切换大小写，在打字过程中变为分词键`'`。按键加宽到`15`。 |
+| 8 | `{click: '.', long_click: '>', has_menu: '次选', send_bindings: false}` | 单击输出`.`，长按输出`>`，打字出现候选时按键标签变为「次选」。⚠ `send_bindings`用来控制`composing`、`has_menu`、`paging`时是否发送按键给后台（`true`：发送；`false`：不发送，仅改变按键标签，按键的实际功能仍是`click`）。`send_bindings`默认为`true`，可以省略不写。 |
+| 9 | `{click: '.', long_click: '>', has_menu: Page_Down}` | 平时单击输出句点`.`，长按输出`>`，打字出现候选项时，变为`向下翻页键`。 |
+| 10 | `{click: ',', long_click: '<', paging: Page_Up}` | 平时输出`,`，长按输出`<`，翻页时变为`向上翻页键`。 |
+| 11 | `{click: "ㅎ" , ascii: g}` | 单击时输出符号“ㅎ”，在英文状态下输出`g` |
+| 12 | `{click: "h" , hint: "ang"}` | 单击输出`h`，在按键下方显示韵母`ang`，用于双拼等助记键盘 |
+| 13 | `{click: "(){Left}"}` | 单击时输出一对括号`（）`，且光标自动移到括号中间。※与`preset_keys`里面的`text: "(){Left}"`等效，但`text`不能直接用在键盘布局中，要改成`click`、`long_click`等 |
+| 14 | `{click: "q" , height: 60}` | 单击时输出`q`，当该键位于行首时，整排按键加高到 60 |
+| 15 | `{click: ""}` | 这是一个空按键，按下去不会触发任何动作。空键的其它写法：`click: "VoidSymbol"`，`composing: "VoidSymbol"` |
+| 16 | `{click: Return, combo: g}` | 单击时是回车键，与其它按键并击时输出`g`。※`combo`通常用于并击方案，可以复用一些功能键（比如`space`、`Keyboard_number`），节约空间。⚠ 因`combo`与`repeatable`属性有冲突，所以类似退格键这样的按键必须关掉`repeatable`才能使用`combo` |
 
 我们在`android_keys`和`preset_keys`中提及的触发条件和按键，都可以按这种格式{when: name, when: name, when: name, ……}组合起来，还可以加上一部分的`property`（比如`width`和`label`）。基本上就是这样来做组合了。
 
