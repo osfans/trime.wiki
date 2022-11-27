@@ -44,7 +44,7 @@
 [更改界面字体]:https://github.com/osfans/trime/wiki/trime.yaml詳解#%E7%A4%BA%E4%BE%8B%E6%9B%B4%E6%94%B9%E5%AD%97%E4%BD%93
 [原理及示例]:https://github.com/rime/home/wiki/CustomizationGuide/0dd06383528e7794013815c1b12c32ec8647ef56#%E4%B8%80%E4%BE%8B%E5%AE%9A%E8%A3%BD%E7%B0%A1%E5%8C%96%E5%AD%97%E8%BC%B8%E5%87%BA
 [同步用户资料]:https://github.com/rime/home/wiki/UserGuide#同步用戶資料
-[配置翻译器]:https://github.com/rime/rime-luna-pinyin/blob/master/luna_pinyin.schema.yaml#L81-L87
+[配置翻译器]:https://github.com/rime/rime-luna-pinyin/blob/master/luna_pinyin.schema.yaml#L73-L78
 [新建短语翻译器]:https://github.com/rime/rime-luna-pinyin/blob/master/luna_pinyin.schema.yaml#L49
 [custom_phrase样例文件]:https://gist.github.com/lotem/5440677
 [定制指南]:https://github.com/rime/home/wiki/CustomizationGuide#定製指南
