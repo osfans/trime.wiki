@@ -239,7 +239,8 @@ patch:
   - `- {start: "", composition: "%s", end: "", letter_spacing: 0}`  
     #这个组件用来显示输入的编码。`composition`若去掉则不显示编码区。`letter_spacing`为字符间距，需要 ≥Android5.0。
   - `- {start: "\n", label: "%s.", candidate: "%s", comment: " %s", end: "", sep: " "}`  
-    #这个组件用来显示候选项。`start: "\n"`表示这个组件另起一行，`label`候选项序号，`candidate`候选项，`comment`候选项注释，`sep`候选项分隔符。（除`candidate`外，其它都是可选的。比如删掉`label`则不显示候选项序号）
+    #这个组件用来显示候选项。`start: "\n"`表示这个组件另起一行，`label`候选项序号，`candidate`候选项，`comment`候选项注释，`sep`候选项分隔符。（除`candidate`外，其它都是可选的。比如删掉`label`则不显示候选项序号）  
+    ※ 奇技淫巧：当前版本（截止到3.2.13），都不支持在隐藏候选单的情况下（即去掉该组件）让`composition`（即上一个组件）支持换行，所以这里提供一个技巧，如果不想显示候选单，那么只在保留该组件的同时，按需求将除`candidate`以外的值改为空（`""`）或去掉，只将`candidate`后面的`"%s"`改为`"‏"`，注意这里是一个不可见字符，请直接复制，它会保证`candidate`有值但不显示任何东西，这个时候`composition`超长时会自动换行。
   - #~~~~~~~~  
     ※ 另外还可以在悬浮窗内放置普通按键，比如地球拼音的声调键：
   - `- {start: "\n", click: ";", label: " ˉ ", align: center, end: " "}`  
