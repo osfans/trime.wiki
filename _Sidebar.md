@@ -6,7 +6,7 @@
 
 ### 配置同文输入法
   - [简易索引](https://github.com/osfans/trime/wiki/UserGuide)
-  - [前端配置](https://github.com/osfans/trime/wiki/trime.yaml%E8%A9%B3%E8%A7%A3) (trime.yaml詳解)
+  - [前端配置](https://github.com/osfans/trime/wiki/trime.yaml-%E8%A9%B3%E8%A7%A3) (trime.yaml詳解)
 
 ### 案例参考
   - 五笔双键配置案例详解(待完善)
