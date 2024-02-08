@@ -434,7 +434,9 @@ shadow_color: border_color
 
   - `shadow_color`: 按键文字阴影（阴影半径在`shadow_radius`中设定）
 
-  - ☆`keyboard_back_color`: 键盘背景
+  - ☆**[~~~3.2.17~~]**`keyboard_back_color`: 键盘背景
+
+  - ☆**[~3.2.17]**`keyboard_background`：键盘背景，铺满候选栏和导航栏（如果有）。可设颜色值或图片路径。
 
   - ☆[3.2.3]`liquid_keyboard_background`:liquidKeyboard 的键盘背景
 
