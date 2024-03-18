@@ -10,3 +10,4 @@
 | Trime (同文) | Android | [osfans/trime](https://github.com/osfans/trime) | [link](https://github.com/osfans/trime/releases) |
 | iRime | iOS | [jimmy54/iRime](https://github.com/jimmy54/iRime) | [App Store](https://itunes.apple.com/cn/app/id1142623977?mt=8)|
 | coc-rime | Vim | [tonyfettes/coc-rime](https://github.com/tonyfettes/coc-rime) | |
+| emacs-rime | emacs | [DogLooksGood/emacs-rime](https://github.com/DogLooksGood/emacs-rime) | |
