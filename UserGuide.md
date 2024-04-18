@@ -7,7 +7,7 @@
   - [常用输入方案][]（或至 [Rime 同文堂][]（811142286）下载“Brise 懒人包”）  
   - [更多开源输入方案][]  
 - 学习如何DIY
-  - 配置输入法（键盘及各种界面功能），可参考[trime.yaml-詳解][]。  
+  - 配置输入法（键盘及各种界面功能），可参考 [`trime.yaml`详解][]。  
   - 配置输入方案，请参阅 [Rime说明书][]。
 
 `附表1: （同文）Rime 文件分布、作用及相关教程`  
@@ -54,4 +54,4 @@
 [码表与词典]:https://github.com/rime/home/wiki/RimeWithSchemata#碼表與詞典
 [`dict.yaml`详解]:https://github.com/LEOYoon-Tsaw/Rime_collections/blob/master/Rime_description.md#dictyaml-詳解
 [symbols.yaml用法说明]:https://github.com/rime/rime-prelude/blob/master/symbols.yaml#L4-L10
-[`trime.yaml`详解]:https://github.com/osfans/trime/wiki/trime.yaml詳解
+[`trime.yaml`详解]:https://github.com/osfans/trime/wiki/trime.yaml-詳解
