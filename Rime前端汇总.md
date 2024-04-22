@@ -1,3 +1,5 @@
+Refer https://github.com/rime/librime?tab=readme-ov-file#frontends
+
 | Frontend | OS | Code | Download |
 | --- | --- | --- | --- |
 | Weasel (小狼毫) | Windows | [rime/weasel](https://github.com/rime/weasel) | [link](http://rime.im/download) |
