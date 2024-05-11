@@ -6,6 +6,7 @@ Refer https://github.com/rime/librime?tab=readme-ov-file#frontends
 | rime-gits | Windows | [lotem/rime-gits](https://github.com/lotem/rime-gits) | [link](https://github.com/rime/home/issues/25#issuecomment-147113990) |
 | PIME | Windows | [EasyIME/PIME](https://github.com/EasyIME/PIME) | [link](https://github.com/EasyIME/PIME/releases) |
 | Squirrel (鼠须管) | macOS | [rime/squirrel](https://github.com/rime/squirrel) | [link](http://rime.im/download) |
+| fcitx5 + plugin.rime (小企鹅) | macOS | [fcitx-contrib/fcitx5-macos](https://github.com/fcitx-contrib/fcitx5-macos) | [link](https://github.com/fcitx-contrib/fcitx5-macos-installer/blob/master/README.zh-CN.md) |
 | XIME | macOS | [stackia/XIME](https://github.com/stackia/XIME) | [link](https://github.com/stackia/XIME/releases) |
 | ibus-rime | Linux | [rime/ibus-rime](https://github.com/rime/ibus-rime) | [link](https://github.com/rime/home/wiki/RimeWithIBus) |
 | fcitx-rime | Linux | [fcitx/fcitx-rime](https://github.com/fcitx/fcitx-rime) | [link](https://github.com/fcitx/fcitx-rime/blob/master/README.md) | 
