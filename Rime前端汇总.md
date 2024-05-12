@@ -14,6 +14,6 @@ Refer https://github.com/rime/librime?tab=readme-ov-file#frontends
 | 中文输入法（同文输入法无障碍版） | Android | 包名 com.osfans.trime.accessibility | none |
 | fcitx5 + plugin.rime（配套插件之一） | Android | [fcitx5-android/fcitx5-android](https://github.com/fcitx5-android/fcitx5-android) | [link](https://github.com/fcitx5-android/fcitx5-android/releases)
 | iRime | iOS | [jimmy54/iRime](https://github.com/jimmy54/iRime) | [App Store](https://itunes.apple.com/cn/app/id1142623977?mt=8)|
-| zsh-rime | Zsh | [Freed-Wu/zsh-rime](https://github.com/tonyfettes/coc-rime) | |
-| coc-rime | Vim | [tonyfettes/coc-rime](https://github.com/Freed-Wu/zsh-rime) | |
+| zsh-rime | Zsh | [Freed-Wu/zsh-rime](https://github.com/Freed-Wu/zsh-rime) | |
+| coc-rime | Vim | [tonyfettes/coc-rime](https://github.com/tonyfettes/coc-rime) | |
 | emacs-rime | emacs | [DogLooksGood/emacs-rime](https://github.com/DogLooksGood/emacs-rime) | |
