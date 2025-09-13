@@ -311,7 +311,62 @@ patch:
 
 - `min_height`
 
-## 二、`fallback_colors`
+## 二、工具栏区（`tool_bar`）
+
+工具栏区常显为功能按钮。当处于输入状态时，显示候选字。
+
+工具栏区样式包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`primary_button`|对象|工具栏主按键（左侧第一个）样式|
+|`buttons`|对象数组|工具栏其他按键样式|
+|`button_spacing`|整数|工具栏其他按键水平间隙|
+|`button_font`|字符串或字符串数组|工具栏按键字体设置|
+
+### 按钮样式 
+
+主按键 `primary_button` 样式和其他按键 `buttons` 中各按键样式包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`background`|对象|（可选）按键的背景样式|
+|`foreground`|对象|（可选）按键的前景样式|
+|`action`|字符串类型，对象引用|按键的动作，参见预设按键（`preset_keys`）一节|
+
+#### 背景样式
+
+背景样式 `background` 包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`type`|枚举|（可选）按键形状类型。可选值：rectangle（默认）、circle|
+|`corner_radius`|浮点数|（可选）按键圆角|
+|`bg_normal`|字符串类型，配色引用|（可选）一般状态下按键背景配色|
+|`bg_hightlight`|字符串类型，配色引用|（可选）按下状态下按键背景配色|
+|`vertical_inset`|整数|（可选）垂直方向上按键背景内距（距离上下两侧边框距离）|
+|`horizontal_inset`|整数|（可选）垂直方向上按键背景内距（距离左右两侧边框距离）|
+
+#### 前景样式
+
+前景样式 `foreground` 包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`style`|字符串|按键图标样式，与 `option_styles` 二选一|
+|`option_styles`|字符串数组|方案开关按键图标样式，与 `style` 二选一|
+|`bg_normal`|字符串类型，配色引用|（可选）一般状态下按键前景配色|
+|`bg_hightlight`|字符串类型，配色引用|（可选）按下状态下按键前景配色|
+|`font_size`|浮点数|（可选）按键文字大小|
+|`size`|整数数组|（可选）按键宽度（数组中第一个值）和高度（数组中第二个值）|
+|`padding`|整数|（可选）按键内距（距离上下左右边框距离）|
+
+* `style` 样式值和 `option_styles` 中各样式值有三种情况：
+  1. 使用内置的 Community Material Design 图标。以 `ic@` 为前缀，后接相应图标名称；图标大小遵循 `font_size` 设置。查询图标名称点击[这里](https://pictogrammers.com/library/mdi/)，注意填入参数时使用下划线 `_` 代替短横杠 `-`。
+  2. 使用图片。填入图片相对路径，支持 `png`、`jpg`、`webp` 和静态 `gif`。
+  3. 使用图标文字。字体遵循 `button_font` 设置，字体大小遵循 `font_size` 设置。
+
+## 三、`fallback_colors`
 
 后备颜色：配色方案中未定义的颜色，自动从这里推导。
 
@@ -348,7 +403,7 @@ preview_text_color: key_text_color
 shadow_color: border_color
 ```
 
-## 三、`preset_color_schemes`
+## 四、`preset_color_schemes`
 
 预置的配色方案
 
@@ -654,7 +709,7 @@ h_k_n_b: 0x60DEEDB1 #高亮数字键背景色
 
 （若您的主题中只有一个配色方案，那基本上不需要这些复杂的方法）
 
-## 四、`android_keys`
+## 五、`android_keys`
 
 这一部分列出了所有已知的按键以及各种可用的条件、功能。
 
@@ -711,7 +766,7 @@ android_keys:
   __include: trime:/android_keys #导入trime.yaml中的android_keys
 ```
 
-## 五、`preset_keys`
+## 六、`preset_keys`
 
 按键预定义。在这里对功能键进行添加、删除、重定义等操作。
 
@@ -838,7 +893,7 @@ overwrite: { text: "{Control+a}{Control+v}", label: 覆盖 }
  - {click: f, swipe_up: {commit: "%"}}
 ```
 
-## 六、`preset_keyboards`
+## 七、`preset_keyboards`
 
 预置的键盘布局。
 
