@@ -2,6 +2,8 @@
 # `trime.yaml`详解
  -->
 
+上次更新时间：2025.09.13
+
 基于同文 V3.1.2 20181229 版修订
 
 ## 必知必会
@@ -55,7 +57,8 @@
 - `latin_locale`: 在英文状态（ascii_mode）下，朗读按键时所用的语言。
 - `locale`: 在中文状态下，朗读上屏文本和按键时所用的语言。  
   ※ 需要先在同文设置界面开启朗读功能。朗读功能还需要手机的 TTS 引擎支持。可使用系统默认引擎，也可安装讯飞语记等第三方引擎。`latin_local`和`local`可以设置的语言也取决于 TTS 引擎。常见的语言：`zh_TW`, `zh_CN`, `zh_HK`, `en_US`, `ja_JP`, `ko_KR`,……
-- **[语音识别几乎不可用]**`speech_opencc_config`: 语音输入简繁转换（默认值`s2t.json`: 将语音识别的结果转换成繁体再上屏）  
+- `speech_opencc_config`: 语音输入简繁转换（默认值`s2t.json`: 将语音识别的结果转换成繁体再上屏）  **[语音识别功能已废弃]**
+
   需要配合 OpenCC 组件来使用。转换的选项有：
   - `s2t.json` #简体 → 繁体
   - `t2s.json` #繁体 → 简体
@@ -101,12 +104,15 @@ patch:
 - `candidate_font`: 候选字体
 - `comment_font`: 候选注释字体
 - `hanb_font`: 后备字体。用于补充候选字体（`candidate_font`）。  
-  ※ 某些特殊符号，或者很多生僻字（比如 Unicode Ext-B~Ext-F 的字符）在大多数手机上通常都会显示成方框或空白。`hanb_font`可以使这些字符在同文输入法里正常显示（推荐使用[花园明朝](https://zh.osdn.net/projects/hanazono-font/releases/)B 字体：HanaMinB.ttf）。您也可以直接在系统中设置 fallback 字体（全局生效，但需要 root）。
 - `latin_font`: 候选及候选注释拉丁字体（暂时对悬浮窗候选无效）  
   ※ 当`latin_font`生效时，拉丁字符（\< 0x2e80）就不再由`comment_font`和`candidate_font`控制
 - `key_font`: 按键字体（click）
 - `symbol_font`: 符号字体（long_click 和 hint）
 - `preview_font`: 按键气泡字体
+
+※ 某些特殊符号，或者很多生僻字（比如 Unicode Ext-B~Ext-F 的字符）在大多数 Android 系统上通常都会显示成方框或空白。`hanb_font`可以使这些字符在同文输入法里正常显示（推荐使用[花园明朝](https://zh.osdn.net/projects/hanazono-font/releases/)B 字体：HanaMinB.ttf）。您也可以直接在系统中设置 fallback 字体（全局生效，但需要 root）。
+
+※ 上述字体设置支持设置为列表值。在 Android 10 及以上系统中，同文会以列表正序为优先级依次回落来尝试让字体显示正常。
 
 ### 3. 尺寸
 
@@ -218,28 +224,28 @@ patch:
 ### 4.悬浮窗口
 
 - `layout`: 悬浮窗口设置
-  - `position`: 悬浮窗位置
+  - `position`: 悬浮窗位置 **[已废弃]**（现在需要到应用“候选窗口”中设置）
     - `left`|`right`|`left_up`|`right_up` 这几种都可以让悬浮窗口动态跟随光标（需要 ≥Android5.0）
     - `fixed`|`bottom_left`|`bottom_right`|`top_left`|`top_right` 这几种是固定在屏幕的边角上
-  - `min_length`: 悬浮窗最小词长（候选词长大于等于`min_length`才会进入悬浮窗）
-  - `max_length`: 连续排列的多个候选项总字数（包括候选项注释）超过`max_length`时，把超出的候选项移到下一行显示（单个候选项若超长，或者`max_length`数值过大，则由`max_width`决定是否换行）
-  - `sticky_lines`: 固顶行数（不与其它候选同排，单独一行显示的候选项个数）
-  - `max_entries`: 最大词条数（允许进入悬浮窗的最大词条数）
-  - `all_phrases`: 显示所有长词。所有满足`min_length`的词条都显示在悬浮窗（一般只用于 table translator，有可能会改变候选项的显示顺序）
+  - `min_length`: 悬浮窗最小词长（候选词长大于等于`min_length`才会进入悬浮窗）**[已废弃]**
+  - `max_length`: 连续排列的多个候选项总字数（包括候选项注释）超过`max_length`时，把超出的候选项移到下一行显示（单个候选项若超长，或者`max_length`数值过大，则由`max_width`决定是否换行）**[已废弃]**
+  - `sticky_lines`: 固顶行数（不与其它候选同排，单独一行显示的候选项个数）**[已废弃]**
+  - `max_entries`: 最大词条数（允许进入悬浮窗的最大词条数）**[已废弃]**
+  - `all_phrases`: 显示所有长词。所有满足`min_length`的词条都显示在悬浮窗（一般只用于 table translator，有可能会改变候选项的显示顺序）**[已废弃]**
   - `border`: 边框宽度（增大边框则向内加粗，也会对悬浮窗圆角产生一点影响）
   - `max_width`: 窗口最大宽度（候选超长则自动换行）
   - `min_width`: 最小宽度（悬浮窗的初始宽度）
   - `margin_x`: 水平边距（左右留白大小）
   - `margin_y`: 竖直边距（上下留白大小）
-  - `line_spacing`: 候选词的行间距（px）
-  - `line_spacing_multiplier`: 候选词的行间距倍数
-  - `spacing`: 悬浮窗位置上下偏移量（一般上移为正，下移为负，但当`position`设为 top_xxx 时，方向是相反的）
+  - `line_spacing`: 候选词的行间距（px）**[已废弃]**
+  - `line_spacing_multiplier`: 候选词的行间距倍数 **[已废弃]**
+  - `spacing`: 悬浮窗位置上下偏移量（一般上移为正，下移为负，但当`position`设为 top_xxx 时，方向是相反的）**[已废弃]**
   - `round_corner`: 窗口圆角（同时也会使**候选栏**的高亮候选边框产生圆角）
   - `alpha`: 悬浮窗透明度\*（0x00~0xff。0x00 为全透明）
-  - **[~~3.2.3~~]**`background`: 悬浮窗背景\*（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。图片格式 jpg 与 png 皆可，相应的图片需放置在用户文件夹的 backgrounds 目录下，放在共享文件夹无效
-  - `elevation`: 悬浮窗阴影（~~≥Android 5.0~~，同文现已最低支持 Android 5.0）
-  - `movable`: 是否可移动窗口，或仅移动一次。可能值：`true`|`false`|`once`
-- `window`: #悬浮窗口组件
+  - **[~~3.2.3~~]**`background`: 悬浮窗背景\*（颜色或图片二选一。比如颜色：0xFFD3FF83；图片：xxx.jpg。图片格式 jpg 与 png 皆可，相应的图片需放置在用户文件夹的 backgrounds 目录下，放在共享文件夹无效 **[已废弃]**
+  - `elevation`: 悬浮窗阴影（~~≥Android 5.0~~，同文现已最低支持 Android 5.0）**[已废弃]**
+  - `movable`: 是否可移动窗口，或仅移动一次。可能值：`true`|`false`|`once` **[已废弃]**
+- `window`: #悬浮窗口组件 **[已废弃]**
   - `- {start: "", move: 'ㄓ ', end: ""}`  
     #窗口移动图标。当`movable`设为可移动时，拖动这个图标即可调整悬浮窗的位置。`move`可改为任意符号，`start` `end`为左右修饰符号，若不需要修饰可简化为`{move: 'ㄓ '}`。
   - `- {start: "", composition: "%s", end: "", letter_spacing: 0}`  
@@ -369,7 +375,7 @@ shadow_color: border_color
 
   - `author`: 作者信息
 
-  - **[3.2.5]**`sound`：预设音效包。3.2.5 新增了按键音效包支持，当切换配色时可以自动切换音效。当配色没有指定音效包时，切换为同文偏好设置-按键效果-按键音效包指定的音效。音效包制作方式参照 [同文按键音效包说明](https://github.com/tumuyan/trime-without-CMake/wiki/%E5%90%8C%E6%96%87%E6%8C%89%E9%94%AE%E9%9F%B3%E6%95%88)
+  - **[3.2.5]**`sound`：预设音效包。3.2.5 新增了按键音效包支持，当切换配色时可以自动切换音效。当配色没有指定音效包时，切换为同文偏好设置-按键效果-按键音效包指定的音效。音效包制作方式参照 [同文按键音效包说明](https://github.com/tumuyan/trime-without-CMake/wiki/%E5%90%8C%E6%96%87%E6%8C%89%E9%94%AE%E9%9F%B3%E6%95%88) **[已废弃]**
 
   - **[3.2.6]**`dark_scheme`：配色方案如有此参数，即视为明亮模式的配色。当系统切换为暗黑模式后，再次弹出键盘时，自动切换配色方案为`dark_scheme`指定的配色。
 
@@ -1070,10 +1076,10 @@ style:
 
 在 schema 里面可以给这些开关设置初始状态：
 
-- `_hide_candidate` 隐藏候选栏
-- `_hide_comment` 隐藏候选项注释
-- `_hide_key_hint` 隐藏按键下方的助记符号
-- **[3.2.6]**`_hide_key_symbol` 隐藏按键上方的符号
+- `_hide_candidate` 隐藏候选栏 **[已废弃]**
+- `_hide_comment` 隐藏候选项注释 **[已废弃]**
+- `_hide_key_hint` 隐藏按键下方的助记符号 **[已废弃]**
+- **[3.2.6]**`_hide_key_symbol` 隐藏按键上方的符号 **[已废弃]**
 
 ※ 这几个开关分别对应预设主题中`preset_keys`里的功能键：`Candidate_switch`、`Comment_switch`、`Hint_switch`。
 
