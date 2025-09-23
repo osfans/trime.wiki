@@ -2,7 +2,7 @@
 # `trime.yaml`详解
  -->
 
-上次更新时间：2025.09.13
+上次更新时间：2025.09.23
 
 基于同文 V3.1.2 20181229 版修订
 
@@ -354,18 +354,20 @@ patch:
 
 |属性|类型|说明|
 |--|--|--|
-|`style`|字符串|按键图标样式，与 `option_styles` 二选一|
+|`style`**¹**|字符串|按键图标样式，与 `option_styles` 二选一|
 |`option_styles`|字符串数组|方案开关按键图标样式，与 `style` 二选一|
-|`bg_normal`|字符串类型，配色引用|（可选）一般状态下按键前景配色|
-|`bg_hightlight`|字符串类型，配色引用|（可选）按下状态下按键前景配色|
+|`fg_normal`**²**|字符串类型，配色引用|（可选）一般状态下按键前景配色|
+|`fg_highlight`**²**|字符串类型，配色引用|（可选）按下状态下按键前景配色|
 |`font_size`|浮点数|（可选）按键文字大小|
 |`size`|整数数组|（可选）按键宽度（数组中第一个值）和高度（数组中第二个值）|
 |`padding`|整数|（可选）按键内距（距离上下左右边框距离）|
 
-* `style` 样式值和 `option_styles` 中各样式值有三种情况：
+**¹** `style` 样式值和 `option_styles` 中各样式值有三种情况：
   1. 使用内置的 Community Material Design 图标。以 `ic@` 为前缀，后接相应图标名称；图标大小遵循 `font_size` 设置。查询图标名称点击[这里](https://pictogrammers.com/library/mdi/)，注意填入参数时使用下划线 `_` 代替短横杠 `-`。
   2. 使用图片。填入图片相对路径，支持 `png`、`jpg`、`webp` 和静态 `gif`。
   3. 使用图标文字。字体遵循 `button_font` 设置，字体大小遵循 `font_size` 设置。
+
+**²** 曾经笔误为 `bg_normal` 和 `bg_hightlight`。
 
 ## 三、`fallback_colors`
 
