@@ -2,7 +2,7 @@
 # `trime.yaml`详解
  -->
 
-上次更新时间：2025.09.23
+上次更新时间：2025.09.26
 
 基于同文 V3.1.2 20181229 版修订
 
@@ -116,7 +116,7 @@ patch:
 
 ### 3. 尺寸
 
-- `text_size`: 编码大小
+- `text_size`: 编码大小 **[已废弃]**
 - `label_text_size`: 悬浮窗候选项序号大小
 - `candidate_padding`: 候选项内边距（影响候选项的间距）
 - `candidate_spacing`: 候选分割线宽度
@@ -221,8 +221,8 @@ patch:
 ※上例若直接修改主题文件，是这样写的：  
  `{click: space, key_text_size: 12, round_corner: 32, width: 30}`
 
-### 4.悬浮窗口
-
+### 4.悬浮窗口 **[已废弃]**
+<del>
 - `layout`: 悬浮窗口设置
   - `position`: 悬浮窗位置 **[已废弃]**（现在需要到应用“候选窗口”中设置）
     - `left`|`right`|`left_up`|`right_up` 这几种都可以让悬浮窗口动态跟随光标（需要 ≥Android5.0）
@@ -301,7 +301,11 @@ patch:
 
 ※ 以上示例中去掉了悬浮窗的`composition`组件，因此需要开启嵌入模式才能在文本框中显示编码。另外，开启悬浮窗后，也可以把底下多余的候选栏关掉（参考附录中的示例）。
 
-### 5. 其它
+</del>
+
+### 5. 其它 **[已废弃]**
+
+<del>
 
 备用参数，暂无功能
 
@@ -311,7 +315,66 @@ patch:
 
 - `min_height`
 
-## 二、工具栏区（`tool_bar`）
+</del>
+
+## 二、预编辑区（`preedit`）
+
+预编辑区用来显示未上屏前的输入的编码，比如“ni’hao”。当启用“在程序中显示撰写文本”后，预编辑区会被隐藏。
+
+> 相关拉取请求：[PR#1751](https://github.com/osfans/trime/pull/1751)
+
+预编辑区样式包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`horizontal_padding`|整数|（可选）预编辑区水平（左右两侧）内距（默认值：8）|
+|`top_end_radius`|浮点|（可选）预编辑区末上端圆角半径（末端方向取决于系统语言的书写方向；默认值：0）|
+|`alpha`|浮点|（可选）预编辑区透明度（默认值：0.8，范围：0.0 - 1.0）|
+|`foreground`|对象|（可选）预编辑区前景样式|
+
+### 前景样式
+
+前景样式 `foreground` 包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`font_size`|浮点|（可选）预编辑区文字大小（默认值：16）|
+
+## 三、候选窗口（悬浮窗口，`window`）
+
+候选窗口用来在设备接入物理接盘时显示候选词。用户也可以启用“始终显示”与虚拟键盘一同使用，此时工具栏区将不再显示候选词。
+
+> 相关拉取请求：[PR#1751](https://github.com/osfans/trime/pull/1751)
+
+候选窗口样式包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`insets`|对象|（可选）候选窗口内距（默认值：`vertical` 和 `horizontal` 均为 4）|
+|`item_padding`|对象|（可选）候选窗口候选词内距（默认值：`vertical`：2，`horizontal`：4）|
+|`foreground`|对象|（可选）候选窗口前景样式|
+
+### 内距
+
+候选窗口内距 `insets` 和其中的候选词内距 `item_padding` 包含以下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`vertival`|整数|（可选）纵向内距（内容距离布局上下两侧边界的距离）|
+|`horizontal`|整数|（可选）横向内距（内容距离布局左右两侧边界的距离）|
+
+### 前景样式
+
+前景样式 `foreground` 包含一下属性：
+
+|属性|类型|说明|
+|--|--|--|
+|`label_font_size`|浮点|（可选）候选词序号字体大小（默认值：20）|
+|`text_font_size`|浮点|（可选）候选词文字字体大小（默认值：20）|
+|`comment_font_size`|浮点|（可选）候选词注释字体大小（默认值：16）|
+
+
+## 四、工具栏区（`tool_bar`）
 
 工具栏区常显为功能按钮。当处于输入状态时，显示候选字。
 > 相关拉取请求：[PR#1729](https://github.com/osfans/trime/pull/1729)
@@ -369,7 +432,7 @@ patch:
 
 **²** 曾经笔误为 `bg_normal` 和 `bg_hightlight`。
 
-## 三、`fallback_colors`
+## 五、`fallback_colors`
 
 后备颜色：配色方案中未定义的颜色，自动从这里推导。
 
@@ -406,7 +469,7 @@ preview_text_color: key_text_color
 shadow_color: border_color
 ```
 
-## 四、`preset_color_schemes`
+## 六、`preset_color_schemes`
 
 预置的配色方案
 
@@ -712,7 +775,7 @@ h_k_n_b: 0x60DEEDB1 #高亮数字键背景色
 
 （若您的主题中只有一个配色方案，那基本上不需要这些复杂的方法）
 
-## 五、`android_keys`
+## 七、`android_keys`
 
 这一部分列出了所有已知的按键以及各种可用的条件、功能。
 
@@ -769,7 +832,7 @@ android_keys:
   __include: trime:/android_keys #导入trime.yaml中的android_keys
 ```
 
-## 六、`preset_keys`
+## 八、`preset_keys`
 
 按键预定义。在这里对功能键进行添加、删除、重定义等操作。
 
@@ -896,7 +959,7 @@ overwrite: { text: "{Control+a}{Control+v}", label: 覆盖 }
  - {click: f, swipe_up: {commit: "%"}}
 ```
 
-## 七、`preset_keyboards`
+## 九、`preset_keyboards`
 
 预置的键盘布局。
 
