@@ -2,7 +2,7 @@
 # `trime.yaml`详解
  -->
 
-上次更新时间：2025.10.16
+上次更新时间：2025.11.14
 
 基于同文 V3.1.2 20181229 版修订
 
@@ -108,7 +108,8 @@ patch:
   ※ 当`latin_font`生效时，拉丁字符（\< 0x2e80）就不再由`comment_font`和`candidate_font`控制
 - `key_font`: 按键字体（click）
 - `symbol_font`: 符号字体（long_click 和 hint）
-- `preview_font`: 按键气泡字体
+- **[~~3.3.8~~]** `preview_font`: 按键气泡字体
+- **[3.3.8]** `popup_font`: 按键提示字体
 
 ※ 某些特殊符号，或者很多生僻字（比如 Unicode Ext-B~Ext-F 的字符）在大多数 Android 系统上通常都会显示成方框或空白。`hanb_font`可以使这些字符在同文输入法里正常显示（推荐使用[花园明朝](https://zh.osdn.net/projects/hanazono-font/releases/)B 字体：HanaMinB.ttf）。您也可以直接在系统中设置 fallback 字体（全局生效，但需要 root）。
 
@@ -131,9 +132,14 @@ patch:
 - `key_long_text_size`: 按键长文本大小（字数 ≥2）
 - `symbol_text_size`: 符号大小（long_click 和 hint）
 - `round_corner`: 按键圆角半径
-- `preview_height`: 按键气泡高度
-- `preview_offset`: 按键气泡纵向偏移（默认值`-12`，向下偏移为正，向上偏移为负）
-- `preview_text_size`: 按键气泡字体大小
+- **[~~3.3.8~~]**`preview_height`: 按键气泡高度
+- **[~~3.3.8~~]**`preview_offset`: 按键气泡纵向偏移（默认值`-12`，向下偏移为正，向上偏移为负）
+- **[~~3.3.8~~]**`preview_text_size`: 按键气泡字体大小
+- **[3.3.8]** `popup_width`: 按键提示宽度
+- **[3.3.8]** `popup_height`: 按键提示高度
+- **[3.3.8]** `popup_bottom_margin`: 按键提示底边距
+- **[3.3.8]** `popup_key_height`: 按键提示内键高度
+- **[3.3.8]** `popup_text_size`: 按键提示字号
 - `shadow_radius`: 键盘字体阴影大小（数值不宜过大，可能会造成卡顿）
 - `horizontal_gap`: 键水平间距
 - `vertical_gap`: 键盘行距  
@@ -434,9 +440,15 @@ shadow_color: border_color
 
   - `hilited_key_symbol_color`: 高亮按键符号
 
-  - `preview_back_color`: 按键气泡背景
+  - **[~~3.3.8~~]**`preview_back_color`: 按键气泡背景
 
-  - `preview_text_color`: 按键气泡文本
+  - **[~~3.3.8~~]**`preview_text_color`: 按键气泡文本
+
+  - **[3.3.8]**`popup_back_color`: 按键提示背景
+
+  - **[3.3.8]**`popup_text_color`: 按键提示文本
+
+  - **[3.3.8]**`hilited_popup_text_color`: 高亮按键气提示文本
 
   - `shadow_color`: 按键文字阴影（阴影半径在`shadow_radius`中设定）
 
@@ -669,19 +681,22 @@ h_k_n_b: 0x60DEEDB1 #高亮数字键背景色
   - `click`: 单击
   - `long_click`: 长按
   - `combo`: 并击
-  - #`double_click`: 双击
+  - **[3.3.8]** `double_click`: 双击
+  - **[3.3.8]** `lazy_double_click`: 延迟双击
   - `swipe_left`: 左滑
   - `swipe_right`: 右滑
   - `swipe_up`: 上滑
   - `swipe_down`: 下滑  
-    ※️ 标注#的暂未实现。
+  - **[3.3.8]** `popup`: 弹窗键盘，长按按键会弹出一个包含多个备选项的窗口，选择后即可输出相应内容(优先级高于 `long_click`)
+
+  ※️ 标注#的暂未实现。
 
 - `property`: 各种属性
 
   - `width`: 宽度
   - `height`: 高度
   - #`gap`: 间隔
-  - `preview`: 按键气泡提示
+  - `preview`: 按键预览提示文本
   - `hint`: 按键助记（用于显示双拼的韵母等，通常显示在按键字符下方）
   - `label`: 按键标签 特别的：当按键为符号键，且输入模式为英文或英文标点时，此设置无效
   - **[3.2.6]**`label_symbol`: 按键的符号标签（通常显示在按键字符上方，当缺少此参数时，显示 long_click 指定的预设按键的的 label）
@@ -689,6 +704,9 @@ h_k_n_b: 0x60DEEDB1 #高亮数字键背景色
   - `repeatable`: 长按重复
   - `functional`: 功能键
   - `shift_lock`: Shift、Ctrl、Alt、Meta 等修饰键的锁定方式（click：单击锁定，可用于「选择」键；long：长按锁定；ascii_long：仅英文状态长按锁定）
+    - **[3.3.8]**: 必须设置 `long_click` 才能以长按作为锁定方式，因为 `long_click` 才是决定 **是否启用长按行为** 的开关，而 `shift_lock` 只是选择具体的锁定模式的变量，之前无论是否设置 `long_click` 都会进行长按判断，这并不合理
+  - **[3.3.8]** `slide_cursor`: 根据滑动步长移动光标
+  - **[3.3.8]** `slide_delete`: 根据滑动步长逐字删除/恢复文本
 
 - `action`: 执行的动作
 
@@ -747,7 +765,7 @@ patch:
     send: Return
 ```
 
-例 2：更改空格键的按键气泡提示
+例 2：更改空格键的按键预览文本提示
 
 如果输入方案的名字很长，空格键的按键气泡也会非常长。可以通过定义空格键的`preview`属性来解决这个问题。
 
@@ -770,7 +788,7 @@ patch:
   "preset_keys/space":
     repeatable: true
     functional: false
-    preview: " " #把空格键的气泡提示设为空格
+    preview: " " #把空格键的预览提示文本设为空格
     send: space
 ```
 
