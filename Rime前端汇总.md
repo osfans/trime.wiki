@@ -17,3 +17,4 @@ Refer https://github.com/rime/librime?tab=readme-ov-file#frontends
 | zsh-rime | Zsh | [Freed-Wu/zsh-rime](https://github.com/Freed-Wu/zsh-rime) | |
 | coc-rime | Vim | [tonyfettes/coc-rime](https://github.com/tonyfettes/coc-rime) | |
 | emacs-rime | emacs | [DogLooksGood/emacs-rime](https://github.com/DogLooksGood/emacs-rime) | |
+| 超越输入法 | 鸿蒙| 商用非开源 | [link](https://appgallery.huawei.com/app/detail?id=app.flytype.hmos.bim&channelId=SHARE&source=appshare) |
