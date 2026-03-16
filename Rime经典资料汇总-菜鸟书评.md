@@ -52,3 +52,8 @@
 
 ## [佛振教你写 Rime 输入方案之辅助码的作法](http://tieba.baidu.com/p/2094178562)
 可以看作者如何操作 Vim 和正则表达式。对码表进行深入的剖解。
+
+另，有两个汇总网页：
+
+- <https://rimeinn.github.io/rime/schema-design.html>
+- <https://docs.nopdan.com/rime/Introduction.html>
